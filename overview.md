@@ -126,8 +126,6 @@ The `/bot` command group provides essential information and utilities related to
 
 ## Source Files Reference
 
-The following files were used as context for generating this wiki:
-
 - README.md
 - app.json
 - package.json
