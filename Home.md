@@ -13,7 +13,6 @@ This wiki serves as a central hub for understanding Amina's architecture, featur
 - [src/config/config.ts](https://github.com/iamvikshan/amina/blob/main/src/config/config.ts)
 - [src/data/prompt.md](https://github.com/iamvikshan/amina/blob/main/src/data/prompt.md)
 - [src/services/aiResponder.ts](https://github.com/iamvikshan/amina/blob/main/src/services/aiResponder.ts)
-- [scripts/vps.sh](https://github.com/iamvikshan/amina/blob/main/scripts/vps.sh)
 - [src/commands/bot/bot.ts](https://github.com/iamvikshan/amina/blob/main/src/commands/bot/bot.ts)
 - [src/events/message/messageCreate.ts](https://github.com/iamvikshan/amina/blob/main/src/events/message/messageCreate.ts)
 - [src/database/schemas/Dev.ts](https://github.com/iamvikshan/amina/blob/main/src/database/schemas/Dev.ts)
@@ -250,32 +249,32 @@ _Sources: [app.json:4-40](https://github.com/iamvikshan/amina/blob/main/app.json
 
 Amina is designed to be deployed using Docker, with scripts provided for both local and remote (VPS) setups. It can also be deployed on platforms like Heroku.
 
-### VPS deployment with docker
+### Deployment with Docker
 
-The `scripts/vps.sh` script automates deployment to a remote server. It clones the repository, sets up the required directory structure, and prepares the environment for running with `docker-compose`.
+The `scripts/local.sh` script automates deployment to a local machine or VPS. It installs necessary prerequisites (Git, Docker), clones the repository, sets up the required directory structure, and prepares the environment for running with `docker compose`.
 
 The deployment process is as follows:
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant VPS
+    participant Server
     participant GitHub
     participant Docker
 
-    User->>VPS: SSH into server
-    User->>VPS: Clone/Pull Repository
-    VPS->>GitHub: Fetch latest code
-    User->>VPS: Run scripts/vps.sh
-    VPS->>VPS: Check .env existence
-    VPS->>Docker: docker-compose up -d --build
-    Docker-->>VPS: Containers started
-    VPS-->>User: Deployment Complete
+    User->>Server: SSH into server (if remote)
+    User->>Server: Run scripts/local.sh
+    Server->>Server: Install Git/Docker (if missing)
+    Server->>GitHub: Clone Repository
+    Server->>Server: Setup Config & Directories
+    User->>Server: docker compose up -d
+    Docker-->>Server: Containers started
+    Server-->>User: Deployment Complete
 ```
 
-This diagram outlines the steps executed by the `vps.sh` script on the target server to set up the Amina environment.
+This diagram outlines the steps executed by the `local.sh` script to set up the Amina environment.
 
-_Sources: [scripts/vps.sh](https://github.com/iamvikshan/amina/blob/main/scripts/vps.sh)_
+_Sources: [scripts/local.sh](https://github.com/iamvikshan/amina/blob/main/scripts/local.sh)_
 
 ### Heroku deployment
 

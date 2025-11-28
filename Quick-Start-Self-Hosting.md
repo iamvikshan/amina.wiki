@@ -8,7 +8,6 @@ Self-hosting is intended for users with technical knowledge of Docker, server ma
 <summary><strong>Relevant source files</strong></summary>
 
 - [scripts/local.sh](https://github.com/iamvikshan/amina/blob/main/scripts/local.sh)
-- [scripts/vps.sh](https://github.com/iamvikshan/amina/blob/main/scripts/vps.sh)
 - [README.md](https://github.com/iamvikshan/amina/blob/main/README.md)
 - [app.json](https://github.com/iamvikshan/amina/blob/main/app.json)
 - [package.json](https://github.com/iamvikshan/amina/blob/main/package.json)
@@ -16,43 +15,37 @@ Self-hosting is intended for users with technical knowledge of Docker, server ma
 
 </details>
 
-_Sources: [README.md:82-86](https://github.com/iamvikshan/amina/blob/main/README.md#L82-L86), [scripts/local.sh](https://github.com/iamvikshan/amina/blob/main/scripts/local.sh), [scripts/vps.sh](https://github.com/iamvikshan/amina/blob/main/scripts/vps.sh)_
+_Sources: [README.md:82-86](https://github.com/iamvikshan/amina/blob/main/README.md#L82-L86), [scripts/local.sh](https://github.com/iamvikshan/amina/blob/main/scripts/local.sh)_
 
 ## Prerequisites
 
-Before starting the deployment, ensure the following tools are installed on your host system. The deployment scripts will check for these prerequisites and exit if they are not found.
+Before starting the deployment, ensure the following tools are installed on your host system. The deployment script (`scripts/local.sh`) can automatically install these on Debian/Ubuntu systems.
 
 - **Git**: For cloning the repository.
 - **Docker**: For running the containerized services.
 - **Docker Compose**: For managing the multi-container application.
 
-_Sources: [scripts/local.sh:80-97](https://github.com/iamvikshan/amina/blob/main/scripts/local.sh#L80-L97), [scripts/vps.sh:120-135](https://github.com/iamvikshan/amina/blob/main/scripts/vps.sh#L120-L135)_
+_Sources: [scripts/local.sh:80-97](https://github.com/iamvikshan/amina/blob/main/scripts/local.sh#L80-L97)_
 
 ## Deployment methods
 
-The repository provides two shell scripts to automate the setup process. Both scripts achieve the same outcome but are designed for different scenarios.
+The repository provides a shell script to automate the setup process.
 
-### 1\. Local deployment (`scripts/local.sh`)
+### Deployment script (`scripts/local.sh`)
 
-This script is for deploying Amina on the same machine where the script is executed (e.g., a local VPS). It clones the repository, sets up the required configuration files in a specified deployment path, and provides instructions to start the services.
+This script is for deploying Amina on the machine where the script is executed (e.g., your local machine or a VPS). It clones the repository, sets up the required configuration files in a specified deployment path, and provides instructions to start the services.
 
 _Sources: [scripts/local.sh:5-15](https://github.com/iamvikshan/amina/blob/main/scripts/local.sh#L5-L15)_
 
-### 2\. Remote deployment (`scripts/vps.sh`)
-
-This script deploys Amina to a remote server via SSH. It connects to the specified `user@host`, executes a deployment script on the remote machine to perform the setup, and copies all necessary files. This is useful for deploying from your local machine to a cloud VPS.
-
-_Sources: [scripts/vps.sh:5-17](https://github.com/iamvikshan/amina/blob/main/scripts/vps.sh#L5-L17)_
-
 ## Deployment process
 
-Both deployment scripts follow a standardized, multi-step process to ensure a consistent and correct setup.
+The deployment script follows a standardized, multi-step process to ensure a consistent and correct setup.
 
-This diagram illustrates the automated workflow executed by the deployment scripts.
+This diagram illustrates the automated workflow executed by the deployment script.
 
 ```mermaid
 flowchart TD
-    Start(Start) --> Validate[Validate Prerequisites: git, docker, docker-compose]
+    Start(Start) --> Validate[Validate Prerequisites: git, docker]
     Validate --> Clone[Clone Amina Repository Temporarily]
     Clone --> Check[Check for Required Files: .env, docker-compose.prod.yml, etc.]
     Check --> Prepare[Prepare Deployment Directory]
@@ -63,7 +56,7 @@ flowchart TD
     Display --> End(End)
 ```
 
-_Sources: [scripts/local.sh](https://github.com/iamvikshan/amina/blob/main/scripts/local.sh), [scripts/vps.sh](https://github.com/iamvikshan/amina/blob/main/scripts/vps.sh)_
+_Sources: [scripts/local.sh](https://github.com/iamvikshan/amina/blob/main/scripts/local.sh)_
 
 ### Final directory structure
 
@@ -80,7 +73,7 @@ After a successful deployment, the specified deployment directory (default: `~/a
 
 This structure separates the core configuration from the application logic, which is pulled via Docker images.
 
-_Sources: [scripts/local.sh:189-197](https://github.com/iamvikshan/amina/blob/main/scripts/local.sh#L189-L197), [scripts/vps.sh:267-275](https://github.com/iamvikshan/amina/blob/main/scripts/vps.sh#L267-L275)_
+_Sources: [scripts/local.sh:189-197](https://github.com/iamvikshan/amina/blob/main/scripts/local.sh#L189-L197)_
 
 ## Configuration
 
@@ -157,21 +150,21 @@ Once the deployment script finishes, it will output a list of next steps. You mu
 
     ```bash
     cd ~/amina
-    sudo docker-compose up -d
+    docker compose up -d
     ```
 
 3.  **Check Status**:
     Verify that all containers are running.
 
     ```bash
-    sudo docker-compose ps
+    docker compose ps
     ```
 
 4.  **View Logs**:
     Tail the logs for all services to check for errors.
 
     ```bash
-    sudo docker-compose logs -f
+    docker compose logs -f
     ```
 
 5.  **Access Uptime Kuma**:

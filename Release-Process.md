@@ -11,7 +11,6 @@ The core of this process is driven by commit messages that follow the Gitmoji an
 - [CHANGELOG.md](https://github.com/iamvikshan/amina/blob/main/CHANGELOG.md)
 - [package.json](https://github.com/iamvikshan/amina/blob/main/package.json)
 - [src/commands/bot/bot.ts](https://github.com/iamvikshan/amina/blob/main/src/commands/bot/bot.ts)
-- [scripts/vps.sh](https://github.com/iamvikshan/amina/blob/main/scripts/vps.sh)
 - [app.json](https://github.com/iamvikshan/amina/blob/main/app.json)
 
 </details>
@@ -179,25 +178,24 @@ _Sources: [src/commands/bot/bot.ts:153-210](https://github.com/iamvikshan/amina/
 
 While `semantic-release` handles versioning and packaging, deployment scripts and configurations are in place to deploy the application to various environments.
 
-### Vps deployment
+### Local/VPS deployment
 
-The `scripts/vps.sh` script is designed to deploy the Amina bot and its dependencies (Lavalink, Uptime Kuma) to a Virtual Private Server (VPS) using Docker Compose. It automates cloning the repository, setting up the directory structure, and copying necessary configuration files like `docker-compose.prod.yml` and `.env`.
+The `scripts/local.sh` script is designed to deploy the Amina bot and its dependencies (Lavalink, Uptime Kuma) to a local machine or Virtual Private Server (VPS) using Docker Compose. It automates installing prerequisites (Git, Docker), cloning the repository, setting up the directory structure, and copying necessary configuration files like `docker-compose.prod.yml` and `.env`.
 
 The script's workflow is as follows:
 
 ```mermaid
 flowchart TD
-    A[Execute ./vps.sh user@host] --> B(Connect to VPS via SSH)
-    B --> C[Check Prerequisites: git, docker]
-    C --> D[Clone 'amina' Repo]
-    D --> E[Prepare Deployment Directory]
-    E --> F[Copy Config Files: docker-compose.yml, .env, etc.]
-    F --> G[Set File Permissions]
-    G --> H[Cleanup Temporary Files]
-    H --> I[Output Next Steps for Manual Start]
+    A[Execute ./local.sh] --> B[Check/Install Prerequisites: git, docker]
+    B --> C[Clone 'amina' Repo]
+    C --> D[Prepare Deployment Directory]
+    D --> E[Copy Config Files: docker-compose.yml, .env, etc.]
+    E --> F[Set File Permissions]
+    F --> G[Cleanup Temporary Files]
+    G --> H[Output Next Steps for Manual Start]
 ```
 
-_Sources: [scripts/vps.sh](https://github.com/iamvikshan/amina/blob/main/scripts/vps.sh)_
+_Sources: [scripts/local.sh](https://github.com/iamvikshan/amina/blob/main/scripts/local.sh)_
 
 ### Heroku deployment
 

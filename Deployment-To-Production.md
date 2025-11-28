@@ -2,13 +2,12 @@
 
 The Amina project is deployed to production using a containerized architecture managed by Docker Compose. This approach ensures consistency and isolation for the bot and its dependent services. The deployment process is automated through shell scripts that prepare a remote or local server by setting up the required configuration files and directory structure.
 
-The production environment consists of three core services: the `amina` Discord bot itself, a `lavalink` server for audio playback, and an `uptime-kuma` instance for service monitoring. These services communicate over a dedicated Docker bridge network. Deployment can be initiated to a remote VPS via SSH or executed directly on a local server.
+The production environment consists of three core services: the `amina` Discord bot itself, a `lavalink` server for audio playback, and an `uptime-kuma` instance for service monitoring. These services communicate over a dedicated Docker bridge network. Deployment is handled by the `scripts/local.sh` script, which can be run on any target server (local or VPS).
 
 <details>
 <summary><strong>Relevant source files</strong></summary>
 
 - [docker-compose.prod.yml](https://github.com/iamvikshan/amina/blob/main/docker-compose.prod.yml)
-- [scripts/vps.sh](https://github.com/iamvikshan/amina/blob/main/scripts/vps.sh)
 - [docker-compose.yml](https://github.com/iamvikshan/amina/blob/main/docker-compose.yml)
 - [scripts/local.sh](https://github.com/iamvikshan/amina/blob/main/scripts/local.sh)
 - [lavalink/application.yml](https://github.com/iamvikshan/amina/blob/main/lavalink/application.yml)
@@ -77,7 +76,7 @@ The script executes a series of steps on the remote server to ensure a clean and
 ```mermaid
 flowchart TD
     subgraph "Remote Execution on VPS"
-        D1[Check Prerequisites: git, docker, docker-compose] --> D2[Clean Old Temp Directory]
+        D1[Check Prerequisites: git, docker] --> D2[Clean Old Temp Directory]
         D2 --> D3[Clone Amina Repo]
         D3 --> D4[Check for Required Files: .env, compose files]
         D4 --> D5[Prepare Deployment Directory]
@@ -117,7 +116,7 @@ After a successful deployment using either script, the following file structure 
       └── application.yml
 ```
 
-This structure contains all necessary files to launch the application stack with `docker-compose up -d`.
+This structure contains all necessary files to launch the application stack with `docker compose up -d`.
 _Sources: [scripts/vps.sh:242-248](https://github.com/iamvikshan/amina/blob/main/scripts/vps.sh#L242-L248)_
 
 ## Configuration
@@ -220,14 +219,14 @@ sequenceDiagram
 
     User->>Server: ssh user@host
     User->>Server: cd ~/amina
-    User->>Server: sudo docker-compose up -d
+    User->>Server: docker compose up -d
     Server->>Docker: Start containers (amina, lavalink, uptime-kuma)
     Note over Docker: Containers start...
 
-    User->>Server: sudo docker-compose ps
+    User->>Server: docker compose ps
     Server-->>User: Show container status
 
-    User->>Server: sudo docker-compose logs -f amina
+    User->>Server: docker compose logs -f amina
     Server->>Amina: Fetch logs for 'amina'
     Amina-->>Server: Stream logs
     Server-->>User: Display logs
@@ -239,8 +238,8 @@ _Sources: [scripts/vps.sh:255-267](https://github.com/iamvikshan/amina/blob/main
 1.  **Connect to the Server**: SSH into the VPS.
 2.  **Navigate to Directory**: `cd` into the deployment path (e.g., `~/amina`).
 3.  **Review Configuration**: Manually verify the contents of `.env`, `docker-compose.yml`, and `lavalink/application.yml`.
-4.  **Start Services**: Run `sudo docker-compose up -d` to start all services in detached mode.
-5.  **Check Status**: Use `sudo docker-compose ps` to verify that all containers are running and healthy.
-6.  **View Logs**: Monitor logs with `sudo docker-compose logs -f` to check for any startup errors.
+4.  **Start Services**: Run `docker compose up -d` to start all services in detached mode.
+5.  **Check Status**: Use `docker compose ps` to verify that all containers are running and healthy.
+6.  **View Logs**: Monitor logs with `docker compose logs -f` to check for any startup errors.
 
 _Sources: [scripts/vps.sh:255-267](https://github.com/iamvikshan/amina/blob/main/scripts/vps.sh#L255-L267)_
