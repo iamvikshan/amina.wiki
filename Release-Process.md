@@ -4,10 +4,8 @@ The `amina` project employs a fully automated release workflow powered by `seman
 
 The core of this process is driven by commit messages that follow the Gitmoji and Conventional Commits specifications. Each commit to the `main` branch triggers the release pipeline, which analyzes the commits, determines the next semantic version, updates project files, and creates a corresponding GitHub release.
 
-\<details\>
-\<summary\>\<strong\>Relevant source files\</strong\>\</summary\>
-
-The following files were used as context for generating this wiki page:
+<details>
+<summary><strong>Relevant source files</strong></summary>
 
 - [release.config.js](https://github.com/iamvikshan/amina/blob/main/release.config.js)
 - [CHANGELOG.md](https://github.com/iamvikshan/amina/blob/main/CHANGELOG.md)
@@ -16,7 +14,7 @@ The following files were used as context for generating this wiki page:
 - [scripts/vps.sh](https://github.com/iamvikshan/amina/blob/main/scripts/vps.sh)
 - [app.json](https://github.com/iamvikshan/amina/blob/main/app.json)
 
-\</details\>
+</details>
 
 ## Automated release workflow with `semantic-release`
 

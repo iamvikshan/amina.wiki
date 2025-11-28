@@ -4,10 +4,8 @@ The Amina project is deployed to production using a containerized architecture m
 
 The production environment consists of three core services: the `amina` Discord bot itself, a `lavalink` server for audio playback, and an `uptime-kuma` instance for service monitoring. These services communicate over a dedicated Docker bridge network. Deployment can be initiated to a remote VPS via SSH or executed directly on a local server.
 
-\<details\>
-\<summary\>\<strong\>Relevant source files\</strong\>\</summary\>
-
-The following files were used as context for generating this wiki page:
+<details>
+<summary><strong>Relevant source files</strong></summary>
 
 - [docker-compose.prod.yml](https://github.com/iamvikshan/amina/blob/main/docker-compose.prod.yml)
 - [scripts/vps.sh](https://github.com/iamvikshan/amina/blob/main/scripts/vps.sh)
@@ -17,7 +15,7 @@ The following files were used as context for generating this wiki page:
 - [app.json](https://github.com/iamvikshan/amina/blob/main/app.json)
 - [package.json](https://github.com/iamvikshan/amina/blob/main/package.json)
 
-\</details\>
+</details>
 
 ## Architecture overview
 

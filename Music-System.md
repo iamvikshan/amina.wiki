@@ -1,8 +1,6 @@
 <details>
 <summary>Relevant source files </summary>
 
-The following files were used as context for generating this wiki page:
-
 - [src/commands/music/ ](https://github.com/iamvikshan/amina/blob/main/src/commands/music/)
 - [src/handlers/player.ts ](https://github.com/iamvikshan/amina/blob/main/src/handlers/player.ts)
 - [src/events/player/trackStart.ts ](https://github.com/iamvikshan/amina/blob/main/src/events/player/trackStart.ts)

@@ -1,6 +1,5 @@
 <details>
-<summary>Relevant source files</summary>
-The following files were used as context for generating this wiki page:
+<summary><strong>Relevant source files</strong></summary>
 
 - [src/commands/dev/dev.ts](https://github.com/iamvikshan/amina/blob/main/src/commands/dev/dev.ts)
 - [src/commands/dev/sub/reload.ts](https://github.com/iamvikshan/amina/blob/main/src/commands/dev/sub/reload.ts)

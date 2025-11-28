@@ -1,6 +1,5 @@
 <details>
-<summary>Relevant source files</summary>
-The following files were used as context for generating this wiki page:
+<summary><strong>Relevant source files</strong></summary>
 
 - [types/commands.d.ts](https://github.com/iamvikshan/amina/blob/main/types/commands.d.ts)
 - [src/handlers/command.ts](https://github.com/iamvikshan/amina/blob/main/src/handlers/command.ts)

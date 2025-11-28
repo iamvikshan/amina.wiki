@@ -1,16 +1,26 @@
 # Greeting system (welcome & farewell)
 
-The Greeting System is a feature within Amina designed to automatically post customized messages when a member joins or leaves a guild. This enhances the onboarding and offboarding experience by allowing server administrators to configure unique welcome and farewell messages, including dynamic content, embeds, and images. The configuration is managed through the `/welcome` and `/farewell` slash commands.
+The Greeting System is a feature within Amina designed to automatically post customized messages when a member joins or leaves a guild. This system enhances the onboarding and offboarding experience by allowing server administrators to configure unique welcome and farewell messages, including dynamic content, embeds, and images. The configuration is managed through the `/welcome` and `/farewell` slash commands.
 
 The system is composed of event listeners that trigger on member joins/leaves, a core handler for message construction, and a set of admin commands for configuration. The settings for both welcome and farewell messages are stored within the guild's document in the database.
 
-_Sources: [src/commands/admin/greeting/welcome.ts](https://github.com/iamvikshan/amina/blob/main/src/commands/admin/greeting/welcome.ts), [src/commands/admin/greeting/farewell.ts](https://github.com/iamvikshan/amina/blob/main/src/commands/admin/greeting/farewell.ts), [src/handlers/greeting.ts](https://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts)_
+<details>
+<summary><strong>Relevant source files</strong></summary>
+
+- `src/commands/admin/greeting/welcome.ts`
+- `src/commands/admin/greeting/farewell.ts`
+- `src/handlers/greeting.ts`
+- `src/commands/admin/greeting/utils.ts`
+- `types/schemas.d.ts`
+- `src/commands/admin/settings/status.ts`
+
+</details>
 
 ## Configuration schema
 
 The settings for the greeting system are stored in the `IGuildSettings` schema. Each guild has separate objects for `greeting` (welcome) and `farewell`, which share an identical structure.
 
-_Sources: [types/schemas.d.ts:74-83](https://github.com/iamvikshan/amina/blob/main/types/schemas.d.ts#L74-L83)_
+Sources: [`types/schemas.d.ts:74-83`](<https://www.google.com/search?q=%5Bhttps://github.com/iamvikshan/amina/blob/main/types/schemas.d.ts%23L74-L83%5D(https://github.com/iamvikshan/amina/blob/main/types/schemas.d.ts%23L74-L83)>)
 
 ### Schema diagram
 
@@ -19,18 +29,16 @@ This diagram illustrates the structure of the `greeting` and `farewell` objects 
 ```mermaid
 erDiagram
     IGuildSettings {
-        string _id PK
+        string _id
         object greeting
         object farewell
     }
-
     GreetingConfig {
         bool enabled
         string channel
         string content
         object embed
     }
-
     EmbedConfig {
         string description
         string color
@@ -44,14 +52,14 @@ erDiagram
     GreetingConfig ||--o| EmbedConfig : "has one"
 ```
 
-_Sources: [types/schemas.d.ts:74-83](https://github.com/iamvikshan/amina/blob/main/types/schemas.d.ts#L74-L83), [src/handlers/greeting.ts:19-28](https://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts#L19-L28)_
+Sources: [`types/schemas.d.ts:74-83`](<https://www.google.com/search?q=%5Bhttps://github.com/iamvikshan/amina/blob/main/types/schemas.d.ts%23L74-L83%5D(https://github.com/iamvikshan/amina/blob/main/types/schemas.d.ts%23L74-L83)>), [`src/handlers/greeting.ts:19-28`](<https://www.google.com/search?q=%5Bhttps://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts%23L19-L28%5D(https://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts%23L19-L28)>)
 
 ### Schema fields
 
 The table below details the configuration options available for both welcome and farewell messages.
 
 | Field               | Type    | Description                                                    |
-| ------------------- | ------- | -------------------------------------------------------------- |
+| :------------------ | :------ | :------------------------------------------------------------- |
 | `enabled`           | boolean | Toggles the greeting message on or off.                        |
 | `channel`           | string  | The ID of the text channel where messages will be sent.        |
 | `content`           | string  | The raw text content of the message. Can contain placeholders. |
@@ -62,7 +70,7 @@ The table below details the configuration options available for both welcome and
 | `embed.footer`      | string  | The footer text of the embed. Can contain placeholders.        |
 | `embed.image`       | string  | A URL for a large image to display at the bottom of the embed. |
 
-_Sources: [types/schemas.d.ts:74-83](https://github.com/iamvikshan/amina/blob/main/types/schemas.d.ts#L74-L83), [src/handlers/greeting.ts:19-28](https://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts#L19-L28)_
+Sources: [`types/schemas.d.ts:74-83`](<https://www.google.com/search?q=%5Bhttps://github.com/iamvikshan/amina/blob/main/types/schemas.d.ts%23L74-L83%5D(https://github.com/iamvikshan/amina/blob/main/types/schemas.d.ts%23L74-L83)>), [`src/handlers/greeting.ts:19-28`](<https://www.google.com/search?q=%5Bhttps://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts%23L19-L28%5D(https://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts%23L19-L28)>)
 
 ## Core logic
 
@@ -74,59 +82,61 @@ When a member joins or leaves, the system follows this flow to generate and send
 
 ```mermaid
 flowchart TD
-    A[Event Triggered: Member Joins/Leaves] --> B{Fetch Guild Settings}
+    A[Event Triggered: Member Joins/Leaves] --> B[Fetch Guild Settings]
     B --> C{Is Greeting Enabled?}
-    C -->|No| X[End Process]
-    C -->|Yes| D{Channel Configured?}
-    D -->|No| X
-    D -->|Yes| E[Build Greeting Message]
+
+    C -- Yes --> D{Channel Configured?}
+    C -- No --> X[End Process]
+
+    D -- Yes --> E[Build Greeting Message]
+    D -- No --> X
+
     E --> F[Parse Placeholders in Content & Embed]
     F --> G[Construct Embed & Content]
     G --> H[Send Message to Channel]
-    H --> X
 ```
 
 This flow is managed by the `sendWelcome` and `sendFarewell` functions.
 
-_Sources: [src/handlers/greeting.ts:117-154](https://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts#L117-L154)_
+Sources: [`src/handlers/greeting.ts:117-154`](<https://www.google.com/search?q=%5Bhttps://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts%23L117-L154%5D(https://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts%23L117-L154)>)
 
 ### Key functions
 
-- **`buildGreeting(member, type, config, inviterData)`**: This is the main function for constructing the message. It takes the guild member, the type of greeting ('WELCOME' or 'FAREWELL'), the configuration object, and optional inviter data. It orchestrates the parsing of content and the building of the embed. If no custom content or embed description is set, it provides a default message.  
-  _Sources: [src/handlers/greeting.ts:83-115](https://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts#L83-L115)_
+- **`buildGreeting(member, type, config, inviterData)`**: This is the main function for constructing the message. It takes the guild member, the type of greeting ('WELCOME' or 'FAREWELL'), the configuration object, and optional inviter data. It orchestrates the parsing of content and the building of the embed. If no custom content or embed description is set, it provides a default message.
+  Sources: [`src/handlers/greeting.ts:83-115`](<https://www.google.com/search?q=%5Bhttps://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts%23L83-L115%5D(https://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts%23L83-L115)>)
 
-- **`parse(content, member, inviterData)`**: This asynchronous function replaces placeholders in a given string with dynamic values related to the member, the guild, and the inviter (if available).  
-  _Sources: [src/handlers/greeting.ts:33-81](https://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts#L33-L81)_
+- **`parse(content, member, inviterData)`**: This asynchronous function replaces placeholders in a given string with dynamic values related to the member, the guild, and the inviter (if available).
+  Sources: [`src/handlers/greeting.ts:33-81`](<https://www.google.com/search?q=%5Bhttps://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts%23L33-L81%5D(https://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts%23L33-L81)>)
 
-- **`sendWelcome(member, inviterData)` / `sendFarewell(member, inviterData)`**: These functions act as the entry points for the handler. They fetch the guild's settings, check if the respective greeting is enabled and if a channel is set, then call `buildGreeting` to get the message payload, and finally send it to the configured channel.  
-  _Sources: [src/handlers/greeting.ts:117-154](https://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts#L117-L154)_
+- **`sendWelcome(member, inviterData)` / `sendFarewell(member, inviterData)`**: These functions act as the entry points for the handler. They fetch the guild's settings, check if the respective greeting is enabled and if a channel is set, then call `buildGreeting` to get the message payload, and finally send it to the configured channel.
+  Sources: [`src/handlers/greeting.ts:117-154`](<https://www.google.com/search?q=%5Bhttps://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts%23L117-L154%5D(https://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts%23L117-L154)>)
 
 ### Message placeholders
 
 The `parse` function supports several placeholders that can be used in the `content`, `embed.description`, `embed.footer`, and `embed.image` fields to create dynamic messages.
 
 | Placeholder        | Description                                        |
-| ------------------ | -------------------------------------------------- |
+| :----------------- | :------------------------------------------------- |
 | `{\n}`             | Inserts a new line.                                |
 | `{server}`         | The name of the server.                            |
 | `{count}`          | The total member count of the server.              |
 | `{member:nick}`    | The member's display name (nickname or username).  |
 | `{member:name}`    | The member's username (e.g., "vikshan").           |
 | `{member:dis}`     | The member's discriminator (e.g., "0001").         |
-| `{member:tag}`     | The member's full tag (e.g., "vikshan#0001").      |
+| `{member:tag}`     | The member's full tag (e.g., "vikshan\#0001").     |
 | `{member:mention}` | Mentions the member (e.g., "@vikshan").            |
 | `{member:avatar}`  | The URL of the member's avatar.                    |
 | `{inviter:name}`   | The username of the person who invited the member. |
 | `{inviter:tag}`    | The full tag of the person who invited the member. |
 | `{invites}`        | The effective number of invites the inviter has.   |
 
-_Sources: [src/handlers/greeting.ts:68-80](https://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts#L68-L80)_
+Sources: [`src/handlers/greeting.ts:68-80`](<https://www.google.com/search?q=%5Bhttps://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts%23L68-L80%5D(https://github.com/iamvikshan/amina/blob/main/src/handlers/greeting.ts%23L68-L80)>)
 
 ## Administrative commands
 
 The greeting system is configured via the `/welcome` and `/farewell` slash commands. These commands are restricted to users with administrative permissions. They provide a suite of subcommands to manage every aspect of the greeting messages. The underlying logic for these commands is handled by utility functions in `src/commands/admin/greeting/utils.ts`.
 
-_Sources: [src/commands/admin/greeting/utils.ts](https://github.com/iamvikshan/amina/blob/main/src/commands/admin/greeting/utils.ts)_
+Sources: [`src/commands/admin/greeting/utils.ts`](<https://www.google.com/search?q=%5Bhttps://github.com/iamvikshan/amina/blob/main/src/commands/admin/greeting/utils.ts%5D(https://github.com/iamvikshan/amina/blob/main/src/commands/admin/greeting/utils.ts)>)
 
 ### Command structure
 
@@ -142,14 +152,17 @@ sequenceDiagram
     participant Utils as "greeting/utils.ts"
     participant GuildDB as "Guild Database"
 
-    Admin->>Discord_API: /welcome channel <#general>
+    Admin->>Discord_API: /welcome channel <#channel>
     Discord_API->>Amina_Bot: InteractionCreate event
     Amina_Bot->>Utils: setChannel(settings, channel, 'WELCOME')
-    Utils->>Utils: Check bot permissions in channel
-    Utils-->>Amina_Bot: Permissions OK
+
+    Utils->>Amina_Bot: Check bot permissions in channel
+    Amina_Bot->>Utils: Permissions OK
+
     Utils->>GuildDB: settings.welcome.channel = channel.id
     Utils->>GuildDB: settings.save()
     GuildDB-->>Utils: Save successful
+
     Utils-->>Amina_Bot: Return success message
     Amina_Bot-->>Discord_API: Reply with "Configuration saved!"
     Discord_API-->>Admin: Show success message
@@ -159,19 +172,19 @@ sequenceDiagram
 
 The following table lists the subcommands available under both `/welcome` and `/farewell`.
 
-| Subcommand            | Description                                         | Utility Function |
-| --------------------- | --------------------------------------------------- | ---------------- |
-| `status <on\|off>`    | Enables or disables the greeting message.           | `setStatus`      |
-| `channel <#channel>`  | Sets the channel where messages will be sent.       | `setChannel`     |
-| `preview`             | Sends a test message to the configured channel.     | `sendPreview`    |
-| `desc <text>`         | Sets the description for the embed.                 | `setDescription` |
-| `thumbnail <on\|off>` | Toggles the member's avatar as the embed thumbnail. | `setThumbnail`   |
-| `color <#hex>`        | Sets the color of the embed.                        | `setColor`       |
-| `footer <text>`       | Sets the footer text for the embed.                 | `setFooter`      |
-| `image <url>`         | Sets the image for the embed.                       | `setImage`       |
+| Subcommand           | Description                                     | Utility Function                                    |
+| :------------------- | :---------------------------------------------- | :-------------------------------------------------- | -------------- |
+| `status <on          | off>`                                           | Enables or disables the greeting message.           | `setStatus`    |
+| `channel <#channel>` | Sets the channel where messages will be sent.   | `setChannel`                                        |
+| `preview`            | Sends a test message to the configured channel. | `sendPreview`                                       |
+| `desc <text>`        | Sets the description for the embed.             | `setDescription`                                    |
+| `thumbnail <on       | off>`                                           | Toggles the member's avatar as the embed thumbnail. | `setThumbnail` |
+| `color <#hex>`       | Sets the color of the embed.                    | `setColor`                                          |
+| `footer <text>`      | Sets the footer text for the embed.             | `setFooter`                                         |
+| `image <url>`        | Sets the image for the embed.                   | `setImage`                                          |
 
-_Sources: [src/commands/admin/greeting/utils.ts:6-91](https://github.com/iamvikshan/amina/blob/main/src/commands/admin/greeting/utils.ts#L6-L91)_
+Sources: [`src/commands/admin/greeting/utils.ts:6-91`](<https://www.google.com/search?q=%5Bhttps://github.com/iamvikshan/amina/blob/main/src/commands/admin/greeting/utils.ts%23L6-L91%5D(https://github.com/iamvikshan/amina/blob/main/src/commands/admin/greeting/utils.ts%23L6-L91)>)
 
 The status of the welcome and farewell channels is also visible in the `/settings status` command, providing a comprehensive overview of the guild's configuration.
 
-_Sources: [src/commands/admin/settings/status.ts:40-47](https://github.com/iamvikshan/amina/blob/main/src/commands/admin/settings/status.ts#L40-L47)_
+Sources: [`src/commands/admin/settings/status.ts:40-47`](<https://www.google.com/search?q=%5Bhttps://github.com/iamvikshan/amina/blob/main/src/commands/admin/settings/status.ts%23L40-L47%5D(https://github.com/iamvikshan/amina/blob/main/src/commands/admin/settings/status.ts%23L40-L47)>)

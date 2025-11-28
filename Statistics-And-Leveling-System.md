@@ -1,9 +1,7 @@
 # Statistics & leveling system
 
 <details>
-<summary>Relevant source files</summary>
-
-The following files were used as context for generating this wiki page:
+<summary><strong>Relevant source files</strong></summary>
 
 - [src/handlers/stats.ts](https://github.com/iamvikshan/amina/blob/main/src/handlers/stats.ts)
 - [src/commands/stats/xp.ts](https://github.com/iamvikshan/amina/blob/main/src/commands/stats/xp.ts)

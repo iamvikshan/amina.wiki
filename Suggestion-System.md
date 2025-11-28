@@ -1,9 +1,7 @@
 # Suggestion system
 
 <details>
-<summary>Relevant source files</summary>
-
-The following files were used as context for generating this wiki page:
+<summary><strong>Relevant source files</strong></summary>
 
 - [src/commands/suggestions/suggestion.ts](https://github.com/iamvikshan/amina/blob/main/src/commands/suggestions/suggestion.ts)
 - [src/handlers/suggestion.ts](https://github.com/iamvikshan/amina/blob/main/src/handlers/suggestion.ts)

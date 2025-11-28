@@ -4,10 +4,8 @@ The Mina AI Memory System provides the AI with long-term conversational memory, 
 
 This system utilizes a hybrid storage approach: metadata and conversational context are stored in a MongoDB collection, while semantic vectors for fast retrieval are stored in an Upstash Vector database. User-facing commands allow for viewing and deleting personal memories, ensuring user privacy and control.
 
-\<details\>
-\<summary\>\<strong\>Relevant source files\</strong\>\</summary\>
-
-The following files were used as context for generating this wiki page:
+<details>
+<summary><strong>Relevant source files</strong></summary>
 
 - [src/services/memoryService.ts](https://github.com/iamvikshan/amina/blob/main/src/services/memoryService.ts)
 - [src/database/schemas/AiMemory.ts](https://github.com/iamvikshan/amina/blob/main/src/database/schemas/AiMemory.ts)
@@ -18,7 +16,7 @@ The following files were used as context for generating this wiki page:
 - [src/handlers/dev/minaai/handlers.ts](https://github.com/iamvikshan/amina/blob/main/src/handlers/dev/minaai/handlers.ts)
 - [src/handlers/minaai/main-hub.ts](https://github.com/iamvikshan/amina/blob/main/src/handlers/minaai/main-hub.ts)
 
-\</details\>
+</details>
 
 ## Architecture overview
 

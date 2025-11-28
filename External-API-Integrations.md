@@ -4,10 +4,8 @@ Amina leverages a variety of external APIs to provide its rich feature set, rang
 
 The core of these integrations involves making HTTP requests to third-party services, processing the returned data, and presenting it to the user within Discord. The project uses packages like `@google/generative-ai`, `@octokit/rest`, and `axios` to facilitate these communications.
 
-\<details\>
-\<summary\>\<strong\>Relevant source files\</strong\>\</summary\>
-
-The following files were used as context for generating this wiki page:
+<details>
+<summary><strong>Relevant source files</strong></summary>
 
 - [src/helpers/googleAiClient.ts](https://github.com/iamvikshan/amina/blob/main/src/helpers/googleAiClient.ts)
 - [src/commands/bot/bot.ts](https://github.com/iamvikshan/amina/blob/main/src/commands/bot/bot.ts)
@@ -18,7 +16,7 @@ The following files were used as context for generating this wiki page:
 - [app.json](https://github.com/iamvikshan/amina/blob/main/app.json)
 - [types/config.d.ts](https://github.com/iamvikshan/amina/blob/main/types/config.d.ts)
 
-\</details\>
+</details>
 
 ## Google generative AI
 

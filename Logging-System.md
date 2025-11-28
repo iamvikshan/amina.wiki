@@ -1,9 +1,7 @@
 # Logging system
 
 <details>
-<summary>Relevant source files</summary>
-
-The following files were used as context for generating this wiki page:
+<summary><strong>Relevant source files</strong></summary>
 
 - [src/commands/admin/logs.ts](https://github.com/iamvikshan/amina/blob/main/src/commands/admin/logs.ts)
 - [src/database/schemas/ModLog.ts](https://github.com/iamvikshan/amina/blob/main/src/database/schemas/ModLog.ts)

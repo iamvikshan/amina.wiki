@@ -4,10 +4,8 @@ The Mina AI configuration system provides a powerful, two-tiered approach to man
 
 This document outlines the architecture of both configuration layers, the specific settings available at each level, and how these settings are applied during message processing to determine if and how the AI should respond.
 
-\<details\>
-\<summary\>\<strong\>Relevant source files\</strong\>\</summary\>
-
-The following files were used as context for generating this wiki page:
+<details>
+<summary><strong>Relevant source files</strong></summary>
 
 - [src/handlers/admin/ai/index.ts](https://github.com/iamvikshan/amina/blob/main/src/handlers/admin/ai/index.ts)
 - [src/database/schemas/Dev.ts](https://github.com/iamvikshan/amina/blob/main/src/database/schemas/Dev.ts)
@@ -17,7 +15,7 @@ The following files were used as context for generating this wiki page:
 - [src/data/prompt.md](https://github.com/iamvikshan/amina/blob/main/src/data/prompt.md)
 - [types/config.d.ts](https://github.com/iamvikshan/amina/blob/main/types/config.d.ts)
 
-\</details\>
+</details>
 
 ## Configuration layers
 

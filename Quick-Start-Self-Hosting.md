@@ -4,10 +4,8 @@ This guide provides instructions for deploying a self-hosted instance of the Ami
 
 Self-hosting is intended for users with technical knowledge of Docker, server management, and environment configuration. For most users, the official hosted version is recommended as it is always up-to-date and requires no setup.
 
-\<details\>
-\<summary\>\<strong\>Relevant source files\</strong\>\</summary\>
-
-The following files were used as context for generating this wiki page:
+<details>
+<summary><strong>Relevant source files</strong></summary>
 
 - [scripts/local.sh](https://github.com/iamvikshan/amina/blob/main/scripts/local.sh)
 - [scripts/vps.sh](https://github.com/iamvikshan/amina/blob/main/scripts/vps.sh)
@@ -16,7 +14,7 @@ The following files were used as context for generating this wiki page:
 - [package.json](https://github.com/iamvikshan/amina/blob/main/package.json)
 - [src/config/config.ts](https://github.com/iamvikshan/amina/blob/main/src/config/config.ts)
 
-\</details\>
+</details>
 
 _Sources: [README.md:82-86](https://github.com/iamvikshan/amina/blob/main/README.md#L82-L86), [scripts/local.sh](https://github.com/iamvikshan/amina/blob/main/scripts/local.sh), [scripts/vps.sh](https://github.com/iamvikshan/amina/blob/main/scripts/vps.sh)_
 

@@ -4,10 +4,8 @@ Amina is an open-source, multipurpose Discord bot built with TypeScript and Disc
 
 This wiki serves as a central hub for understanding Amina's architecture, features, and deployment. Whether you are looking to contribute to the project, self-host your own instance, or simply understand how it works, this documentation provides the necessary technical details derived directly from the source code.
 
-\<details\>
-\<summary\>\<strong\>Relevant source files\</strong\>\</summary\>
-
-The following files were used as context for generating this wiki page:
+<details>
+<summary><strong>Relevant source files</strong></summary>
 
 - [README.md](https://github.com/iamvikshan/amina/blob/main/README.md)
 - [app.json](https://github.com/iamvikshan/amina/blob/main/app.json)
@@ -23,7 +21,7 @@ The following files were used as context for generating this wiki page:
 - [src/handlers/guild.ts](https://github.com/iamvikshan/amina/blob/main/src/handlers/guild.ts)
 - [src/commands/admin/settings/status.ts](https://github.com/iamvikshan/amina/blob/main/src/commands/admin/settings/status.ts)
 
-\</details\>
+</details>
 
 _Sources: [README.md](https://github.com/iamvikshan/amina/blob/main/README.md), [package.json](https://github.com/iamvikshan/amina/blob/main/package.json)_
 

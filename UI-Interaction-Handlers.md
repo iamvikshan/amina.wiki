@@ -4,10 +4,8 @@ The UI Interaction Handling system is a core component of Amina's architecture, 
 
 The central entry point for this system is the `interactionCreate` event listener. It acts as a primary router, inspecting the `customId` of each incoming interaction to delegate it to a specific handler module. This modular approach keeps the interaction logic organized by feature (e.g., `profile`, `roles`, `admin`) and allows for the creation of sophisticated, stateful user workflows.
 
-\<details\>
-\<summary\>\<strong\>Relevant source files\</strong\>\</summary\>
-
-The following files were used as context for generating this wiki page:
+<details>
+<summary><strong>Relevant source files</strong></summary>
 
 - [src/events/interactions/interactionCreate.ts](https://github.com/iamvikshan/amina/blob/main/src/events/interactions/interactionCreate.ts)
 - [src/helpers/componentHelper.ts](https://github.com/iamvikshan/amina/blob/main/src/helpers/componentHelper.ts)
@@ -19,7 +17,7 @@ The following files were used as context for generating this wiki page:
 - [types/handlers.d.ts](https://github.com/iamvikshan/amina/blob/main/types/handlers.d.ts)
 - [src/handlers/dev/minaai/handlers.ts](https://github.com/iamvikshan/amina/blob/main/src/handlers/dev/minaai/handlers.ts)
 
-\</details\>
+</details>
 
 ## Architecture overview
 

@@ -4,10 +4,8 @@ The configuration system for Amina is a multi-layered architecture designed for 
 
 The core components of the configuration are the static `config.ts`, the environment-aware `secrets.ts`, the dynamic `dev-config` database schema, and service-specific files like `lavalink/application.yml`. TypeScript types defined in `types/config.d.ts` ensure type safety across the application when accessing these configuration values.
 
-\<details\>
-\<summary\>\<strong\>Relevant source files\</strong\>\</summary\>
-
-The following files were used as context for generating this wiki page:
+<details>
+<summary><strong>Relevant source files</strong></summary>
 
 - [src/config/config.ts](https://github.com/iamvikshan/amina/blob/main/src/config/config.ts)
 - [src/config/secrets.ts](https://github.com/iamvikshan/amina/blob/main/src/config/secrets.ts)
@@ -16,7 +14,7 @@ The following files were used as context for generating this wiki page:
 - [src/database/schemas/Dev.ts](https://github.com/iamvikshan/amina/blob/main/src/database/schemas/Dev.ts)
 - [app.json](https://github.com/iamvikshan/amina/blob/main/app.json)
 
-\</details\>
+</details>
 
 _Sources: [src/config/config.ts](https://github.com/iamvikshan/amina/blob/main/src/config/config.ts), [src/config/secrets.ts](https://github.com/iamvikshan/amina/blob/main/src/config/secrets.ts), [src/database/schemas/Dev.ts](https://github.com/iamvikshan/amina/blob/main/src/database/schemas/Dev.ts), [lavalink/application.yml](https://github.com/iamvikshan/amina/blob/main/lavalink/application.yml), [app.json](https://github.com/iamvikshan/amina/blob/main/app.json)_
 

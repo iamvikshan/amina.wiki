@@ -4,10 +4,8 @@ The command and event handling system is the core of Amina's interactivity. It p
 
 At the center of this system is the `BotClient` class, which orchestrates the loading of all commands and events during startup. All interactions from Discord are funneled through a single `interactionCreate` event handler, which acts as a master router, delegating tasks to specialized sub-handlers based on the interaction type and its `customId`. This design ensures a centralized, organized, and efficient way to manage the bot's responses to user actions.
 
-\<details\>
-\<summary\>\<strong\>Relevant source files\</strong\>\</summary\>
-
-The following files were used as context for generating this wiki page:
+<details>
+<summary><strong>Relevant source files</strong></summary>
 
 - [src/events/interactions/interactionCreate.ts](https://github.com/iamvikshan/amina/blob/main/src/events/interactions/interactionCreate.ts)
 - [src/structures/BotClient.ts](https://github.com/iamvikshan/amina/blob/main/src/structures/BotClient.ts)
@@ -16,7 +14,7 @@ The following files were used as context for generating this wiki page:
 - [src/commands/bot/bot.ts](https://github.com/iamvikshan/amina/blob/main/src/commands/bot/bot.ts)
 - [src/commands/utility/help.ts](https://github.com/iamvikshan/amina/blob/main/src/commands/utility/help.ts)
 
-\</details\>
+</details>
 
 ## Core structures
 

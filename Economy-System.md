@@ -1,9 +1,7 @@
 # Economy system
 
 <details>
-<summary>Relevant source files</summary>
-
-The following files were used as context for generating this wiki page:
+<summary><strong>Relevant source files</strong></summary>
 
 - [src/commands/economy/bank.ts](https://github.com/iamvikshan/amina/blob/main/src/commands/economy/bank.ts)
 - [src/commands/economy/daily.ts](https://github.com/iamvikshan/amina/blob/main/src/commands/economy/daily.ts)

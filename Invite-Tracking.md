@@ -4,10 +4,8 @@ The Invite Tracking system is a comprehensive feature designed to monitor member
 
 The core functionality is managed through the `/invite` slash command, which provides tools for both regular users and administrators. The system relies on caching guild invites, tracking member join/leave events, and persisting invite data in the database to maintain accurate counts and manage rewards. The feature requires the `ManageGuild` and `ManageChannels` permissions to function correctly.
 
-\<details\>
-\<summary\>\<strong\>Relevant source files\</strong\>\</summary\>
-
-The following files were used as context for generating this wiki page:
+<details>
+<summary><strong>Relevant source files</strong></summary>
 
 - [src/commands/social/invites.ts](https://github.com/iamvikshan/amina/blob/main/src/commands/social/invites.ts)
 - [src/handlers/invite.ts](https://github.com/iamvikshan/amina/blob/main/src/handlers/invite.ts)
@@ -16,7 +14,7 @@ The following files were used as context for generating this wiki page:
 - [src/structures/BotClient.ts](https://github.com/iamvikshan/amina/blob/main/src/structures/BotClient.ts)
 - [src/events/invite/inviteCreate.ts](https://github.com/iamvikshan/amina/blob/main/src/events/invite/inviteCreate.ts)
 
-\</details\>
+</details>
 
 _Sources: [src/commands/social/invites.ts](https://github.com/iamvikshan/amina/blob/main/src/commands/social/invites.ts), [src/handlers/invite.ts](https://github.com/iamvikshan/amina/blob/main/src/handlers/invite.ts), [src/commands/social/invites.ts:660-663](https://github.com/iamvikshan/amina/blob/main/src/commands/social/invites.ts#L660-L663)_
 

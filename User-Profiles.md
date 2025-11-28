@@ -6,10 +6,8 @@ The User Profile system allows users to "express yourself and share your story w
 
 Profiles are not just for display; they are integrated with other parts of the application, such as the [AI Responder](https://www.google.com/search?q=%23ai-responder-integration) to create more personalized and context-aware interactions. The system includes privacy controls, allowing users to manage the visibility of sensitive information like age and region.
 
-\<details\>
-\<summary\>\<strong\>Relevant source files\</strong\>\</summary\>
-
-The following files were used as context for generating this wiki page:
+<details>
+<summary><strong>Relevant source files</strong></summary>
 
 - [src/commands/utility/profile.ts](https://github.com/iamvikshan/amina/blob/main/src/commands/utility/profile.ts)
 - [src/handlers/profile/edit.ts](https://github.com/iamvikshan/amina/blob/main/src/handlers/profile/edit.ts)
@@ -18,7 +16,7 @@ The following files were used as context for generating this wiki page:
 - [src/services/aiResponder.ts](https://github.com/iamvikshan/amina/blob/main/src/services/aiResponder.ts)
 - [src/handlers/profile/index.ts](https://github.com/iamvikshan/amina/blob/main/src/handlers/profile/index.ts)
 
-\</details\>
+</details>
 
 _Sources: [src/commands/utility/profile.ts:11](https://www.google.com/search?q=https://github.com/iamvikshan/amina/blob/main/src/commands/utility/profile.ts%23L11), [src/services/aiResponder.ts:211-215](https://github.com/iamvikshan/amina/blob/main/src/services/aiResponder.ts#L211-L215), [src/database/schemas/User.ts:31-37](https://github.com/iamvikshan/amina/blob/main/src/database/schemas/User.ts#L31-L37)_
 

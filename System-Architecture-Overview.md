@@ -4,10 +4,8 @@ Amina is a multipurpose Discord bot built on Node.js using the `discord.js` libr
 
 The core of the application is the `BotClient` class, which extends the standard `discord.js` Client. It is responsible for initializing services, loading event handlers and commands, and managing connections to external services like Lavalink for music and Google AI for the responder. Configuration is split between static files for application settings and a dynamic database collection for developer-controlled runtime configurations.
 
-\<details\>
-\<summary\>\<strong\>Relevant source files\</strong\>\</summary\>
-
-The following files were used as context for generating this wiki page:
+<details>
+<summary><strong>Relevant source files</strong></summary>
 
 - [src/structures/BotClient.ts](https://github.com/iamvikshan/amina/blob/main/src/structures/BotClient.ts)
 - [src/config/config.ts](https://github.com/iamvikshan/amina/blob/main/src/config/config.ts)
@@ -19,7 +17,7 @@ The following files were used as context for generating this wiki page:
 - [src/helpers/BotUtils.ts](https://github.com/iamvikshan/amina/blob/main/src/helpers/BotUtils.ts)
 - [src/handlers/minaai/memories.ts](https://github.com/iamvikshan/amina/blob/main/src/handlers/minaai/memories.ts)
 
-\</details\>
+</details>
 
 ## Core components
 

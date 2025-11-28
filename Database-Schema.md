@@ -4,10 +4,8 @@ The Amina bot utilizes MongoDB as its primary data store, with Mongoose serving 
 
 The database connection is established at startup via the `initializeMongoose` function, which connects to the MongoDB instance specified in the environment configuration. This centralizes data management and ensures consistent data access patterns across the application. The system is designed around several core collections, each with a defined schema to maintain data integrity.
 
-\<details\>
-\<summary\>\<strong\>Relevant source files\</strong\>\</summary\>
-
-The following files were used as context for generating this wiki page:
+<details>
+<summary><strong>Relevant source files</strong></summary>
 
 - [src/database/mongoose.ts](https://github.com/iamvikshan/amina/blob/main/src/database/mongoose.ts)
 - [types/schemas.d.ts](https://github.com/iamvikshan/amina/blob/main/types/schemas.d.ts)
@@ -18,7 +16,7 @@ The following files were used as context for generating this wiki page:
 - [src/database/schemas/TruthOrDare.ts](https://github.com/iamvikshan/amina/blob/main/src/database/schemas/TruthOrDare.ts)
 - [src/services/memoryService.ts](https://github.com/iamvikshan/amina/blob/main/src/services/memoryService.ts)
 
-\</details\>
+</details>
 
 ## Database initialization
 
